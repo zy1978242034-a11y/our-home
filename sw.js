@@ -1,5 +1,5 @@
 // Everything of this app is stored encrypted (d/*.bin, names in list.bin). This worker opens it on the phone with the key made from the access code.
-const DATA = 'home-data', BASE = new URL('./', self.location).href, TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json', glb: 'model/gltf-binary', png: 'image/png', jpg: 'image/jpeg' };
+const DATA = 'home-data', BASE = new URL('./', self.location).href, TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json', glb: 'model/gltf-binary', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp' };
 let key = null, list = null, at = 0;
 const db = () => new Promise((ok, no) => { const r = indexedDB.open('home-key', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 const getKey = async () => key || (key = await db().then(d => new Promise((ok, no) => { const r = d.transaction('k').objectStore('k').get('key'); r.onsuccess = () => { d.close(); ok(r.result || null); }; r.onerror = () => no(r.error); })));
